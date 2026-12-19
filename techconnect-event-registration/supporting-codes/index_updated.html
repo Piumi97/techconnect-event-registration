@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for a technology event.">
+  <title>TechConnect | Event Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="TechConnect home">
+      <span class="brand-mark">T</span>
+      <span>TechConnect<span class="brand-dot">.</span></span>
+    </a>
+    <span class="header-note">Community • Technology • Innovation</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="event-intro">
+      <p class="eyebrow"><span class="live-dot"></span> REGISTRATION IS OPEN</p>
+      <h1>Ideas start here.<br><span>Build what's next.</span></h1>
+      <p class="intro-copy">Join a community of curious minds for an inspiring day of technology, learning and connection.</p>
+
+      <div class="event-facts">
+        <div><span class="fact-icon">◷</span><span><strong>Saturday, 19 December 2026</strong><small>3:00 PM – 4:30 PM</small></span></div>
+        <div><span class="fact-icon">⌖</span><span><strong>Colombo, Sri Lanka</strong><small>Venue details to be confirmed</small></span></div>
+        <div><span class="fact-icon">✦</span><span><strong>Hands-on learning</strong><small>Cloud and application development</small></span></div>
+      </div>
+
+      <div class="intro-footer"><span class="footer-line"></span> LEARN · CREATE · CONNECT</div>
+    </section>
+
+    <section class="form-card" aria-labelledby="form-title">
+
+      <!-- Firebase Authentication Section -->
+      <div id="auth-section" hidden>
+        <div class="form-heading">
+          <p class="eyebrow">WELCOME TO TECHCONNECT</p>
+          <h2>Account access</h2>
+          <p>Create an account or sign in to continue.</p>
+        </div>
+
+        <label for="auth-email">Email address</label>
+        <input id="auth-email" type="email" placeholder="you@example.com" autocomplete="email">
+
+        <label for="auth-password">Password</label>
+        <input id="auth-password" type="password" placeholder="Enter your password" autocomplete="current-password">
+
+        <button id="signup-button" type="button">Create account</button>
+        <button id="login-button" type="button">Sign in</button>
+
+        <p id="auth-message" class="form-message" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Event Registration Section -->
+      <div class="form-heading" id="registration-heading">
+        <p class="eyebrow">SAVE YOUR PLACE</p>
+        <h2 id="form-title">Event registration</h2>
+        <p>Complete the form below to register your interest.</p>
+      </div>
+
+      <button id="logout-button" type="button" hidden>Sign Out</button>
+
+      <form id="registration-form">
+        <label for="fullName">Full name <span>*</span></label>
+        <input id="fullName" name="fullName" type="text" placeholder="e.g. Alex Perera" autocomplete="name" maxlength="80" required>
+
+        <label for="email">Email address <span>*</span></label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
+
+        <label for="university">University / organisation <span>*</span></label>
+        <input id="university" name="university" type="text" placeholder="Your university or organisation" maxlength="120" required>
+
+        <label for="session">Which session are you interested in? <span>*</span></label>
+        <select id="session" name="session" required>
+          <option value="" disabled selected>Select a session</option>
+          <option value="Cloud and Firebase hands-on">Cloud and Firebase hands-on</option>
+          <option value="Cloud computing fundamentals">Cloud computing fundamentals</option>
+          <option value="Both sessions">Both sessions</option>
+        </select>
+
+        <label class="consent">
+          <input id="consent" name="consent" type="checkbox" required>
+          <span>I agree to submit these details for event registration. <b>*</b></span>
+        </label>
+
+        <button id="submit-button" type="submit">
+          <span class="button-label">Submit registration</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        <p class="privacy-note">Your details are used for event registration only. Please do not enter real personal information when testing this demo.</p>
+      </form>
+
+      <div id="success-panel" class="success-panel" hidden>
+        <div class="success-icon">✓</div>
+        <h3>You're registered!</h3>
+        <p>Your registration has been submitted successfully. We look forward to seeing you.</p>
+        <button id="register-another" class="secondary-button" type="button">Register another person</button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">Made for learning with <strong>Google Firebase</strong></footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
